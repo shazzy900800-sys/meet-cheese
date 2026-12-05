@@ -150,8 +150,8 @@
   @media (max-width: 940px) {
     .stage-sticky { grid-template-columns: 1fr; grid-template-rows: auto minmax(340px, 1fr); align-items: start; padding-top: 88px; }
   }
-  .stage-copy { position: relative; z-index: 3; max-width: 560px; min-height: 250px; display: flex; flex-direction: column; justify-content: flex-start; }
-  @media (max-width: 940px) { .stage-copy { text-align: center; margin: 0 auto; min-height: 210px; } }
+  .stage-copy { position: relative; z-index: 3; max-width: 560px; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-start; }
+  @media (max-width: 940px) { .stage-copy { text-align: center; margin: 0 auto; min-height: 180px; } }
 
   .status-pill {
     display: inline-flex; align-items: center; gap: 10px;
@@ -165,8 +165,8 @@
   .status-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); animation: pulse 1.8s infinite; }
   @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.35;transform:scale(.7);} }
 
-  .chapter { min-height: 175px; opacity: 1; transform: translateY(0); transition: opacity 0.2s ease, transform 0.2s ease; }
-  @media (max-width: 940px) { .chapter { min-height: 145px; } }
+  .chapter { min-height: 155px; opacity: 1; transform: translateY(0); transition: opacity 0.2s ease, transform 0.2s ease; }
+  @media (max-width: 940px) { .chapter { min-height: 130px; } }
   .chapter.hide { display: none; }
   .chapter.fade { opacity: 0; transform: translateY(6px); pointer-events: none; }
 
@@ -218,7 +218,7 @@
   .meter-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, var(--terracotta), var(--emerald)); transition: width 0.08s linear; }
 
   .stage-canvas-wrap { position: relative; width: 100%; height: 100%; min-height: 440px; }
-  @media (max-width: 940px) { .stage-canvas-wrap { min-height: 350px; height: 100%; } }
+  @media (max-width: 940px) { .stage-canvas-wrap { min-height: 360px; height: 100%; } }
   #hero-canvas { display: block; width: 100%; height: 100%; }
 
   .static-waiter-band {
@@ -704,20 +704,6 @@
         <span class="kicker">Step III • Locked &amp; Stacked</span>
         <h2 class="headline">YOUR DREAM YOUR CHOISE<br><span class="accent">MEAT &amp; CHEESE</span></h2>
         <p class="subhead">All nine handcrafted layers sealed between a golden toasted heel and a sesame-crowned brioche bun.</p>
-      </div>
-
-      <div class="actions">
-        <a href="#pizza-stage" class="btn btn-gold">See Hot Pizza</a>
-        <button class="btn btn-ghost" id="gravity-toggle" type="button">Assemble Burger</button>
-      </div>
-
-      <div class="meter">
-        <div class="meter-labels">
-          <span>Separated</span>
-          <span class="val" id="gravity-pct-readout">0% Stacked</span>
-          <span>Assembled</span>
-        </div>
-        <div class="meter-track"><div class="meter-fill" id="gravity-meter-fill"></div></div>
       </div>
     </div>
 
@@ -1650,9 +1636,6 @@
     document.getElementById("chapter-3")
   ];
   var modeText = document.getElementById("gravity-mode-text");
-  var pctReadout = document.getElementById("gravity-pct-readout");
-  var meterFill = document.getElementById("gravity-meter-fill");
-  var toggleBtn = document.getElementById("gravity-toggle");
 
   var pizzaPctReadout = document.getElementById("pizza-pct-readout");
   var pizzaMeterFill = document.getElementById("pizza-meter-fill");
@@ -1719,21 +1702,15 @@
   function renderBurger() {
     var p = easeInOutCubic(currentP);
     var spread = 1 - p;
-    var pct = Math.round(currentP * 100);
-    if (meterFill) meterFill.style.width = pct + "%";
-    if (pctReadout) pctReadout.textContent = pct + "% Stacked";
     if (currentP < 0.30) {
       setChapter(0);
       if (modeText) modeText.textContent = "Parts Separated • Scroll to Stack";
-      if (toggleBtn) toggleBtn.textContent = "Assemble Burger";
     } else if (currentP < 0.65) {
       setChapter(1);
       if (modeText) modeText.textContent = "Gravity Active • Layers Uniting";
-      if (toggleBtn) toggleBtn.textContent = "Finish Stack";
     } else {
       setChapter(2);
       if (modeText) modeText.textContent = "Assembled • All 9 Layers Stacked";
-      if (toggleBtn) toggleBtn.textContent = "Separate Parts";
     }
 
     ctx.clearRect(0, 0, vw, vh);
@@ -1886,15 +1863,6 @@
     mx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
     my = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
   }, { passive: true });
-
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", function () {
-      var span = stage.offsetHeight - window.innerHeight;
-      var stageTop = stage.getBoundingClientRect().top + window.scrollY;
-      var goAssemble = currentP < 0.85;
-      window.scrollTo({ top: goAssemble ? stageTop + span : stageTop, behavior: "smooth" });
-    });
-  }
 
   var toastEl = document.getElementById("toast"), toastTimer = null;
   function showToast(msg) {
