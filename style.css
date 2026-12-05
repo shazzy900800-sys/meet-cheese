@@ -258,3 +258,14 @@ body {
     animation: none !important;
   }
 }
+/* Burger ke upar aane wale buttons aur progress bar/labels hide karein */
+button:has(*),
+a[href*="pizza"],
+.see-hot-pizza,
+.separate-parts,
+[class*="separate"],
+[class*="pizza-btn"],
+[class*="stack-progress"],
+[class*="assembled-bar"] {
+  display: none !important;
+}
