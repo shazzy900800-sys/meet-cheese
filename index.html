@@ -46,20 +46,20 @@
 
   .site-nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 120;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 12px clamp(16px, 3vw, 48px);
-    background: rgba(255, 249, 240, 0.9);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px clamp(14px, 3vw, 48px);
+    background: rgba(255, 249, 240, 0.92);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
     animation: headerDrop 0.6s ease-out both;
   }
   .brand-group {
-    display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 auto;
+    display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 auto;
   }
   .brand {
-    font-weight: 900; letter-spacing: 0.2em; font-size: clamp(16px, 1.55vw, 20px); text-transform: uppercase;
-    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    font-weight: 900; letter-spacing: 0.16em; font-size: clamp(14px, 1.5vw, 20px); text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: none;
     background: linear-gradient(95deg, #2b160c 0%, #ff5e1a 28%, #fbbf24 52%, #e11d48 76%, #2b160c 100%);
     background-size: 260% 260%;
     -webkit-background-clip: text;
@@ -67,57 +67,137 @@
     color: transparent;
     -webkit-text-fill-color: transparent;
     animation: colorSwim 3.2s ease-in-out infinite;
-    cursor: default;
+    cursor: pointer;
   }
   .brand span {
     background: inherit; -webkit-background-clip: text; background-clip: text;
     color: transparent; -webkit-text-fill-color: transparent;
   }
-  .nav-search-wrap {
-    position: relative; flex: 0 1 250px; min-width: 135px; display: flex; align-items: center;
+
+  /* Unified Menu Controls (Mobile + Web) */
+  .nav-controls {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
   }
-  .nav-search-icon-btn {
-    position: absolute; left: 6px; width: 26px; height: 26px; border: none; border-radius: 50%;
-    background: transparent; color: var(--terracotta-deep); display: inline-flex;
-    align-items: center; justify-content: center; cursor: pointer; padding: 0;
-    transition: background 0.15s ease, color 0.15s ease;
+  .nav-cart-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 13px; border-radius: 999px;
+    border: 1.5px solid rgba(95, 44, 19, 0.22);
+    background: #fff; color: var(--espresso);
+    font-family: inherit; font-size: 11px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; white-space: nowrap;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
   }
-  .nav-search-icon-btn:hover { background: #fff3e2; color: var(--espresso); }
-  .nav-search-input {
-    width: 100%; padding: 7px 30px 7px 34px; border-radius: 999px;
-    border: 1px solid rgba(95, 44, 19, 0.2); background: #fff; color: var(--espresso);
-    font-family: inherit; font-size: 12px; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  .nav-cart-pill:hover {
+    background: #fff3e2; border-color: var(--terracotta); color: var(--terracotta-deep);
   }
-  .nav-search-input:focus {
-    border-color: var(--terracotta); box-shadow: 0 0 0 3px rgba(232, 116, 60, 0.14);
+  .nav-cart-pill:active { transform: scale(0.96); }
+
+  .nav-menu-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 15px; border-radius: 999px;
+    border: none; background: var(--espresso); color: #fff;
+    font-family: inherit; font-size: 11px; font-weight: 800;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; white-space: nowrap;
+    box-shadow: 0 8px 20px -10px rgba(43, 22, 12, 0.65);
+    transition: background 0.18s ease, transform 0.15s ease;
   }
-  .nav-search-clear {
-    position: absolute; right: 8px; border: none; background: transparent;
-    color: var(--espresso-soft); font-size: 15px; font-weight: 800; cursor: pointer;
-    display: none; line-height: 1; padding: 2px 4px;
+  .nav-menu-btn:hover { background: var(--terracotta-deep); }
+  .nav-menu-btn:active { transform: scale(0.96); }
+
+  .hamburger-bars {
+    position: relative; width: 14px; height: 2px;
+    background: currentColor; border-radius: 2px;
+    transition: transform 0.2s ease, background 0.2s ease;
   }
-  .nav-search-clear.show { display: inline-flex; }
-  @media (max-width: 560px) {
-    .brand-group { gap: 10px; }
-    .nav-search-wrap { flex: 1 1 120px; min-width: 95px; }
+  .hamburger-bars::before,
+  .hamburger-bars::after {
+    content: ""; position: absolute; left: 0; width: 14px; height: 2px;
+    background: currentColor; border-radius: 2px;
+    transition: transform 0.2s ease, top 0.2s ease, opacity 0.2s ease;
+  }
+  .hamburger-bars::before { top: -5px; }
+  .hamburger-bars::after { top: 5px; }
+
+  .nav-menu-btn[aria-expanded="true"] .hamburger-bars { background: transparent; }
+  .nav-menu-btn[aria-expanded="true"] .hamburger-bars::before { top: 0; transform: rotate(45deg); }
+  .nav-menu-btn[aria-expanded="true"] .hamburger-bars::after { top: 0; transform: rotate(-45deg); }
+
+  /* Dropdown / Drawer Menu for both Mobile & Web */
+  .nav-drawer-backdrop {
+    position: fixed; inset: 0; z-index: 115;
+    background: rgba(28, 14, 7, 0.36);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .nav-drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .nav-drawer-panel {
+    position: fixed; top: 64px; right: clamp(14px, 3vw, 48px); z-index: 125;
+    width: min(350px, calc(100vw - 28px));
+    background: var(--cream-2);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow: 0 24px 55px -16px rgba(43, 22, 12, 0.38);
+    transform: translateY(-10px) scale(0.98);
+    opacity: 0; pointer-events: none;
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+  }
+  .nav-drawer-panel.open {
+    transform: translateY(0) scale(1);
+    opacity: 1; pointer-events: auto;
   }
 
-  .nav-links { display: flex; gap: 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; flex-shrink: 0; align-items: center; }
-  .nav-links a {
-    position: relative; color: var(--espresso); text-decoration: none; opacity: 0.82;
-    transition: opacity 0.2s, transform 0.2s; white-space: nowrap;
+  .drawer-search-wrap {
+    position: relative; display: flex; align-items: center; gap: 6px;
+    margin-bottom: 12px;
   }
-  .nav-links a::after {
-    content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 2px;
-    background: linear-gradient(90deg, #ff5e1a, #f59e0b, #c2511f);
-    background-size: 200% 100%;
-    transform: scaleX(0); transform-origin: left;
-    transition: transform 0.25s ease;
-    animation: colorSwim 3s linear infinite;
+  .drawer-search-input {
+    width: 100%; padding: 10px 64px 10px 14px; border-radius: 999px;
+    border: 1px solid rgba(95, 44, 19, 0.2); background: #fff; color: var(--espresso);
+    font-family: inherit; font-size: 13px; outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .nav-links a:hover { opacity: 1; transform: translateY(-1px); }
-  .nav-links a:hover::after { transform: scaleX(1); }
-  @media (max-width: 880px) { .nav-links { gap: 11px; font-size: 10px; } .nav-links .hide-sm { display: none; } }
+  .drawer-search-input:focus {
+    border-color: var(--terracotta); box-shadow: 0 0 0 3px rgba(232, 116, 60, 0.14);
+  }
+  .drawer-search-clear {
+    position: absolute; right: 36px; border: none; background: transparent;
+    color: var(--espresso-soft); font-size: 16px; font-weight: 800; cursor: pointer;
+    display: none; line-height: 1; padding: 2px 6px;
+  }
+  .drawer-search-clear.show { display: inline-flex; }
+  .drawer-search-go {
+    position: absolute; right: 5px; width: 28px; height: 28px; border-radius: 50%;
+    border: none; background: var(--terracotta); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0;
+  }
+  .drawer-search-go:hover { background: var(--terracotta-deep); }
+
+  .drawer-links {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .drawer-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 14px; border-radius: 14px;
+    color: var(--espresso); text-decoration: none;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .drawer-link:hover {
+    background: #fff3e2; color: var(--terracotta-deep);
+  }
+  .drawer-pill-badge {
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--cream); border: 1px solid var(--line);
+    font-size: 10.5px; font-weight: 900; color: var(--terracotta-deep);
+  }
+  .drawer-divider {
+    height: 1px; background: var(--line); margin: 8px 0;
+  }
 
   /* Popup Notification Banner */
   .popup-alert {
@@ -637,29 +717,79 @@
 </head>
 <body>
 
-<nav class="site-nav">
+<nav class="site-nav" aria-label="Site Header">
   <div class="brand-group">
-    <div class="brand">MEAT <span>&amp; CHEESE</span></div>
-    <div class="nav-search-wrap">
-      <button type="button" class="nav-search-icon-btn" id="menu-search-icon-btn" aria-label="Go to menu search">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-      </button>
-      <input type="search" class="nav-search-input" id="menu-search-input" placeholder="Search menu..." aria-label="Search menu items">
-      <button type="button" class="nav-search-clear" id="menu-search-clear" aria-label="Clear search">&times;</button>
-    </div>
+    <a href="#top" class="brand" id="brand-top-link">MEAT <span>&amp; CHEESE</span></a>
   </div>
-  <div class="nav-links">
-    <a href="#gravity-stage" class="hide-sm">The Stack</a>
-    <a href="#pizza-stage" class="hide-sm">Hot Pizza</a>
-    <a href="#menu">Menu</a>
-    <a href="#" id="nav-orders">Orders (<span id="nav-orders-count">0</span>)</a>
-    <a href="#" id="nav-login"><span id="nav-login-label">Login</span></a>
-    <a href="#" id="nav-cart">Cart (<span id="nav-cart-count">0</span>)</a>
+
+  <div class="nav-controls">
+    <button type="button" class="nav-cart-pill" id="nav-cart" aria-label="Open delivery cart">
+      <span>Cart</span>
+      <span id="nav-cart-count">0</span>
+    </button>
+
+    <button
+      type="button"
+      class="nav-menu-btn"
+      id="nav-menu-toggle"
+      aria-expanded="false"
+      aria-controls="nav-drawer-panel"
+      aria-label="Toggle navigation menu"
+    >
+      <span class="hamburger-bars" aria-hidden="true"></span>
+      <span>Menu</span>
+    </button>
   </div>
 </nav>
+
+<div class="nav-drawer-backdrop" id="nav-drawer-backdrop"></div>
+
+<aside class="nav-drawer-panel" id="nav-drawer-panel" aria-hidden="true" aria-label="Navigation Menu">
+  <div class="drawer-search-wrap">
+    <input
+      type="search"
+      class="drawer-search-input"
+      id="menu-search-input"
+      placeholder="Search burgers, pizza, fries..."
+      aria-label="Search menu items"
+    >
+    <button type="button" class="drawer-search-clear" id="menu-search-clear" aria-label="Clear search">&times;</button>
+    <button type="button" class="drawer-search-go" id="menu-search-icon-btn" aria-label="Search menu">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div class="drawer-links">
+    <a href="#gravity-stage" class="drawer-link" data-drawer-nav>
+      <span>The Stack</span>
+      <span class="drawer-pill-badge">9 Layers</span>
+    </a>
+    <a href="#pizza-stage" class="drawer-link" data-drawer-nav>
+      <span>Hot Pizza</span>
+      <span class="drawer-pill-badge">Tray</span>
+    </a>
+    <a href="#menu" class="drawer-link" data-drawer-nav>
+      <span>Menu</span>
+      <span class="drawer-pill-badge">10 Items</span>
+    </a>
+    <div class="drawer-divider"></div>
+    <a href="#orders" class="drawer-link" id="nav-orders" data-drawer-action>
+      <span>Orders</span>
+      <span class="drawer-pill-badge" id="nav-orders-count">0</span>
+    </a>
+    <a href="#login" class="drawer-link" id="nav-login" data-drawer-action>
+      <span>Account</span>
+      <span class="drawer-pill-badge" id="nav-login-label">Login</span>
+    </a>
+    <a href="#cart" class="drawer-link" id="drawer-open-cart" data-drawer-action>
+      <span>Delivery Cart</span>
+      <span class="drawer-pill-badge" id="drawer-cart-count">0</span>
+    </a>
+  </div>
+</aside>
 
 <!-- Live Popup Notification + Screen-Off Auto-Email Alert Banner -->
 <div class="popup-alert" id="popup-alert-box" role="alert" aria-live="assertive">
@@ -672,7 +802,7 @@
   <div class="popup-alert-mail" id="popup-alert-mail"></div>
 </div>
 
-<div class="page-landing">
+<div class="page-landing" id="top">
 
 <section id="gravity-stage">
   <div class="stage-sticky">
@@ -1905,6 +2035,52 @@
   var activeCategory = "all";
   var searchQuery = "";
 
+  // Single Menu Button + Drawer Controller (Mobile & Web)
+  var navMenuToggle = document.getElementById("nav-menu-toggle");
+  var navDrawerPanel = document.getElementById("nav-drawer-panel");
+  var navDrawerBackdrop = document.getElementById("nav-drawer-backdrop");
+  var drawerCartCount = document.getElementById("drawer-cart-count");
+  var drawerOpenCart = document.getElementById("drawer-open-cart");
+
+  function setNavDrawerOpen(isOpen) {
+    if (!navDrawerPanel || !navMenuToggle) return;
+    navDrawerPanel.classList.toggle("open", isOpen);
+    navDrawerPanel.setAttribute("aria-hidden", String(!isOpen));
+    navMenuToggle.setAttribute("aria-expanded", String(isOpen));
+    if (navDrawerBackdrop) {
+      navDrawerBackdrop.classList.toggle("open", isOpen);
+    }
+    if (isOpen && searchInput) {
+      setTimeout(function () { searchInput.focus(); }, 60);
+    }
+  }
+
+  if (navMenuToggle) {
+    navMenuToggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var currentlyOpen = navDrawerPanel && navDrawerPanel.classList.contains("open");
+      setNavDrawerOpen(!currentlyOpen);
+    });
+  }
+
+  if (navDrawerBackdrop) {
+    navDrawerBackdrop.addEventListener("click", function () {
+      setNavDrawerOpen(false);
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      setNavDrawerOpen(false);
+    }
+  });
+
+  document.querySelectorAll("[data-drawer-nav]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      setNavDrawerOpen(false);
+    });
+  });
+
   // Popup Notification & Screen-Off Auto-Email Controller
   var popupAlertBox = document.getElementById("popup-alert-box");
   var popupAlertTag = document.getElementById("popup-alert-tag");
@@ -2082,6 +2258,7 @@
   if (navLogin) {
     navLogin.addEventListener("click", function (e) {
       e.preventDefault();
+      setNavDrawerOpen(false);
       openLoginModal();
     });
   }
@@ -2532,11 +2709,9 @@
   }
 
   function jumpToMenuSearch() {
+    setNavDrawerOpen(false);
     if (menuSection) {
       menuSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    if (searchInput) {
-      searchInput.focus();
     }
   }
 
@@ -2590,8 +2765,17 @@
     }
   }
 
-  function openCart() { overlay.classList.add("open"); drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); }
-  function closeCart() { overlay.classList.remove("open"); drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); }
+  function openCart() {
+    setNavDrawerOpen(false);
+    overlay.classList.add("open");
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+  }
+  function closeCart() {
+    overlay.classList.remove("open");
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+  }
 
   function updateCartUI() {
     saveCart();
@@ -2604,6 +2788,7 @@
     var grandTotal = subtotal + fee;
 
     if (navCount) navCount.textContent = String(totalQty);
+    if (drawerCartCount) drawerCartCount.textContent = String(totalQty);
     if (cartSubtotal) cartSubtotal.textContent = formatPKR(subtotal);
     if (cartDeliveryFee) cartDeliveryFee.textContent = formatPKR(fee);
     if (cartTotal) cartTotal.textContent = formatPKR(grandTotal);
@@ -2681,7 +2866,14 @@
   if (navOrders) {
     navOrders.addEventListener("click", function (e) {
       e.preventDefault();
+      setNavDrawerOpen(false);
       openOrdersHistoryModal();
+    });
+  }
+  if (drawerOpenCart) {
+    drawerOpenCart.addEventListener("click", function (e) {
+      e.preventDefault();
+      openCart();
     });
   }
   if (ordersHistoryClose) ordersHistoryClose.addEventListener("click", closeOrdersHistoryModal);
